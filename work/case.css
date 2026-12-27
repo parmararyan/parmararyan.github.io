@@ -44,7 +44,7 @@
 .rail{display:flex;gap:28px;overflow-x:auto;margin:48px calc(var(--pad)*-1) 0;padding:8px var(--pad) 24px;scroll-padding-inline:var(--pad);cursor:grab;scrollbar-width:thin;align-items:flex-start}
 .rail.drag{cursor:grabbing;scroll-snap-type:none}
 .rail figure{flex:none;width:clamp(170px,17vw,240px)}
-.rail img{width:100%;cursor:zoom-in;filter:drop-shadow(0 14px 14px rgba(15,15,13,.18))}
+.rail img{width:100%;height:auto;cursor:zoom-in;filter:drop-shadow(0 14px 14px rgba(15,15,13,.18))}
 .rail figcaption{margin-top:14px;font-weight:600;font-size:14.5px;line-height:1.35}
 .group{margin-top:72px}
 .group h3+p{max-width:600px;margin-top:10px}

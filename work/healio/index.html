@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Healio case study — Aryan Parmar</title>
+<meta name="description" content="Healio: a mobile app connecting patients, doctors and hospitals.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23ff4d14'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Instrument+Sans:wght@400;500;600&family=Istok+Web:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../brand.css">
+<link rel="stylesheet" href="../case.css">
+<link rel="stylesheet" href="../../play.css">
+<style>
+:root{--hue:var(--healio);--on:#fff;--next:var(--travelly);--next-on:var(--ink)}
+.tri{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:center;margin-top:48px;max-width:860px}
+.tri b{border:1.5px solid var(--ink);padding:26px 8px;text-align:center;font:800 clamp(19px,2.6vw,36px) var(--display);font-stretch:80%}
+.tri i{width:clamp(20px,6vw,90px);border-top:3px dashed var(--signal)}
+.tri.on i{border-top:3px solid var(--healio)}
+.tri.on b{background:var(--healio);border-color:var(--healio);color:#fff}
+#connect{margin-top:20px}
+.journey{margin-top:48px;border-top:1.5px solid var(--ink)}
+.journey svg{display:block;width:100%;height:220px;overflow:visible}
+.stages{display:grid;grid-template-columns:repeat(6,1fr)}
+.stages button{padding:12px 4px;border-top:1px solid var(--ink);font-weight:600;font-size:14px;line-height:1.3;align-self:stretch}
+.stages button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.moment{display:grid;grid-template-columns:1.3fr 1fr;gap:32px;padding-top:28px;min-height:150px}
+.moment q{font:600 clamp(24px,3vw,40px)/1.12 var(--display)}
+.moment li{padding:6px 0;border-bottom:1px solid var(--rule)}
+.persona{display:grid;grid-template-columns:300px 1fr;gap:clamp(24px,4vw,56px);padding-top:32px}
+.persona img{width:100%;max-width:300px;border-radius:50%}
+.persona q{display:block;font:600 clamp(24px,2.8vw,38px)/1.14 var(--display)}
+.persona .facts{margin-top:14px;font-weight:600}
+.persona .cols{margin-top:28px}
+.flow{padding-top:28px}
+.branch{display:grid;grid-template-columns:200px 1fr;gap:16px;padding:18px 0;border-bottom:1px solid var(--ink)}
+.path{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:8px}
+.path span{border:1.5px solid var(--ink);padding:5px 11px;font-size:14px;background:var(--paper)}
+.path span+span::before{content:"→";position:relative;left:-24px;margin-right:-12px;color:var(--signal);font-weight:700}
+.path span+span{margin-left:22px}
+.path span+span::before{position:absolute;left:auto;margin:0;transform:translateX(-31px)}
+.specimen .aa,.specimen ul{font-family:'Istok Web',sans-serif}
+@media(max-width:900px){.persona,.moment,.branch{grid-template-columns:1fr}.stages{grid-template-columns:repeat(3,1fr)}.tri b{padding:18px 4px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#problem">Skip to content</a>
+<header class="top">
+  <a class="me" href="../../index.html">Aryan Parmar</a>
+  <nav aria-label="Main"><a href="../../index.html#work">Work</a><a href="../../index.html#about">About</a><a href="../../index.html#contact">Contact</a><a class="cv" href="../../assets/Aryan-Parmar-Resume.pdf" download>Résumé ↓</a></nav>
+</header>
+
+<header class="cover">
+  <h1>Healio</h1>
+  <p class="lede">A connected healthcare app for patients, doctors and hospitals. One conversation instead of three separate ones.</p>
+  <dl>
+    <div><dt>My role</dt><dd>UI/UX &amp; brand designer</dd></div>
+    <div><dt>Platform</dt><dd>Mobile app, 3 user roles</dd></div>
+    <div><dt>Scope</dt><dd>Research to UI system</dd></div>
+    <div><dt>Tools</dt><dd>Figma, prototyping, illustration</dd></div>
+  </dl>
+  <div class="hero-art" aria-hidden="true">
+    <img src="../../assets/h/intro1.png" alt=""><img src="../../assets/h/myappt.png" alt=""><img src="../../assets/h/home.png" alt=""><img src="../../assets/h/dhome.png" alt=""><img src="../../assets/h/hhome.png" alt="">
+  </div>
+</header>
+
+<div class="layout">
+<nav class="index" aria-label="Chapters"><ol>
+  <li><a href="#problem">Problem</a></li><li><a href="#research">Research</a></li><li><a href="#people">People</a></li><li><a href="#structure">Structure</a></li><li><a href="#wireframes">Wireframes</a></li><li><a href="#system">Visual system</a></li><li><a href="#screens">Screens</a></li><li><a href="#outcome">Takeaways</a></li>
+</ol></nav>
+
+<main>
+<section class="ch" id="problem">
+  <h2>Three people, one broken conversation.</h2>
+  <p>Booking a slot, finding last year’s prescription, asking a doctor a quick question: each depends on patients, doctors and hospitals talking to each other. Today they mostly don’t.</p>
+  <div class="tri" id="tri"><b>Patient</b><i></i><b>Doctor</b><i></i><b>Hospital</b></div>
+  <button class="btn" id="connect" aria-pressed="false">Connect them <span>→</span></button>
+  <div class="cols">
+    <div><span class="num">1</span><p>Existing apps schedule appointments, but offer no real-time communication between doctors and hospitals.</p></div>
+    <div><span class="num">2</span><p>AI support for patients is limited and rarely personalised.</p></div>
+    <div><span class="num">3</span><p>Record-heavy portals ignore hospital management and doctor-to-doctor collaboration.</p></div>
+  </div>
+</section>
+
+<section class="ch alt" id="research">
+  <h2>Where the market goes quiet.</h2>
+  <p>I audited three healthcare apps to see what they do well and where patients and doctors fall through.</p>
+  <div class="cols">
+    <div><h3>Practo</h3><h4>Offers</h4><ul><li>Appointment scheduling</li><li>Online consultations</li><li>Prescription management</li></ul><h4 style="margin-top:20px">Misses</h4><ul><li>No real-time link between doctors and hospitals</li><li>Limited AI for personalised support</li></ul></div>
+    <div><h3>Zocdoc</h3><h4>Offers</h4><ul><li>Appointment scheduling</li><li>Online consultations</li><li>Prescription management</li></ul><h4 style="margin-top:20px">Misses</h4><ul><li>No real-time link between doctors and hospitals</li><li>Limited AI for personalised support</li></ul></div>
+    <div><h3>MyChart</h3><h4>Offers</h4><ul><li>Patient portal</li><li>Direct messaging with doctors</li><li>Medical records access</li></ul><h4 style="margin-top:20px">Misses</h4><ul><li>Focuses heavily on record management</li><li>No hospital management or doctor communication</li></ul></div>
+  </div>
+  <p class="note">The gap Healio fills: real-time communication between all three, an AI chatbot for patients, hospital management beside records, and a community for doctors.</p>
+
+  <h3 style="margin-top:88px">The double diamond</h3>
+  <div class="cols" style="--n:4;margin-top:24px">
+    <div><h3>Discover</h3><ul><li>User research</li><li>Data collection</li><li>Market analysis</li><li>Stakeholder discussions</li></ul></div>
+    <div><h3>Define</h3><ul><li>Data analysis</li><li>Feature finalisation</li><li>Problem definition</li><li>Persona development</li></ul></div>
+    <div><h3>Develop</h3><ul><li>Low-fidelity wireframes</li><li>Design flow</li><li>User testing</li><li>Iterative design</li></ul></div>
+    <div><h3>Deliver</h3><ul><li>High-fidelity wireframes</li><li>Prototype evaluation</li><li>Feedback integration</li><li>Final delivery</li></ul></div>
+  </div>
+</section>
+
+<section class="ch" id="people">
+  <h2>Three very busy people.</h2>
+  <p>Each persona became a design filter: would this save Ayesha a phone call, Shalini a spreadsheet, or Dr. Kumar a minute?</p>
+  <div class="tabs" data-tabs="people"></div>
+  <div class="persona" id="persona" role="tabpanel"></div>
+
+  <h3 style="margin-top:88px">How it feels to be the patient</h3>
+  <div class="journey">
+    <svg viewBox="0 0 600 220" preserveAspectRatio="none" role="img" aria-label="Mood across six stages: dips lowest while finding an empty slot, peaks when a query is solved">
+      <line x1="0" y1="110" x2="600" y2="110" stroke="#0f0f0d" stroke-opacity=".2" stroke-dasharray="4 6" vector-effect="non-scaling-stroke"/>
+      <path id="curve" fill="none" stroke="#2838e0" stroke-width="4" vector-effect="non-scaling-stroke"/>
+      <line id="mark" y1="0" y2="220" stroke="#ff4d14" stroke-width="3" vector-effect="non-scaling-stroke"/>
+    </svg>
+    <div class="stages" id="stages"></div>
+    <div class="moment" id="moment" aria-live="polite"></div>
+  </div>
+  <p class="note">The dip: finding an empty slot is the lowest moment of the journey. That is why search, filters, a clear “not found” state and an emergency request path got the most attention.</p>
+</section>
+
+<section class="ch alt" id="structure">
+  <h2>One app, three front doors.</h2>
+  <p>Before any pixel I charted every path for each role, from sign-up to the deepest feature.</p>
+  <div class="tabs" data-tabs="flows"></div>
+  <div class="flow" id="flow" role="tabpanel"></div>
+</section>
+
+<section class="ch" id="wireframes">
+  <h2>Boxes before beauty.</h2>
+  <p>Structure, hierarchy and flow only, so feedback stayed on the idea instead of the colour.</p>
+  <div class="rail">
+    <figure><img loading="lazy" width="700" height="1474" src="../../assets/h/wf1.png" alt="Wireframe: patient home"><figcaption>Home, patient</figcaption></figure>
+    <figure><img loading="lazy" width="700" height="1474" src="../../assets/h/wf2.png" alt="Wireframe: previous prescriptions"><figcaption>Previous prescriptions</figcaption></figure>
+    <figure><img loading="lazy" width="700" height="1474" src="../../assets/h/wf3.png" alt="Wireframe: search doctors"><figcaption>Search doctors</figcaption></figure>
+    <figure><img loading="lazy" width="700" height="1474" src="../../assets/h/wf4.png" alt="Wireframe: chat with AI"><figcaption>Chat with AI</figcaption></figure>
+    <figure><img loading="lazy" width="700" height="1474" src="../../assets/h/wf5.png" alt="Wireframe: doctor home"><figcaption>Home, doctor</figcaption></figure>
+    <figure><img loading="lazy" width="700" height="1474" src="../../assets/h/wf6.png" alt="Wireframe: hospital home"><figcaption>Home, hospital</figcaption></figure>
+  </div>
+  <div class="cols">
+    <div><h4>Structure</h4><p>Bottom navigation keeps the main tools one thumb-tap away.</p></div>
+    <div><h4>Hierarchy</h4><p>A hero card up top, then scannable lists: the same pattern across all three roles.</p></div>
+    <div><h4>Conversation</h4><p>The AI chat is a clean message thread, with nothing between the patient and the answer.</p></div>
+  </div>
+</section>
+
+<section class="ch alt" id="system">
+  <h2>Calm and trustworthy.</h2>
+  <p>Blues signal trust and clinical clarity. Red and green are kept for the two actions that matter most: stopping and calling.</p>
+  <div class="sw">
+    <button style="background:#8fd3ff">Sky<br>#8FD3FF</button>
+    <button style="background:#17a1fa">Azure<br>#17A1FA</button>
+    <button style="background:#4f52ff;color:#fff">Indigo<br>#4F52FF</button>
+    <button style="background:#4285f4">Cobalt<br>#4285F4</button>
+    <button style="background:#05b25a">Call<br>#05B25A</button>
+    <button style="background:#f21b1b">Stop<br>#F21B1B</button>
+  </div>
+  <p class="sr" role="status" id="copied"></p>
+  <div class="specimen">
+    <div class="aa">Aa</div>
+    <ul>
+      <li><b style="font-size:28px">Istok Web, heading</b><span>20 px</span></li>
+      <li><b style="font-size:19px">Sub heading</b><span>12 px</span></li>
+      <li><span style="font-size:16px">Normal text</span><span>10 px</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="ch" id="screens">
+  <h2>The finished screens.</h2>
+  <p>Drag sideways to browse. Click any screen to enlarge it.</p>
+
+  <div class="group"><h3>First impressions</h3><p>Splash, a warm welcome with real faces, then a skippable three-step overview.</p>
+    <div class="rail">
+      <figure><img loading="lazy" width="700" height="1474" src="../../assets/h/splash.png" alt="Splash screen"><figcaption>Splash</figcaption></figure>
+      <figure><img loading="lazy" width="700" height="1474" src="../../assets/h/welcome.png" alt="Welcome screen"><figcaption>Welcome</figcaption></figure>
+      <figure><img loading="lazy" width="700" height="1474" src="../../assets/h/intro1.png" alt="Overview: book appointments"><figcaption>Overview 1</figcaption></figure>
+      <figure><img loading="lazy" width="700" height="1474" src="../../assets/h/intro2.png" alt="Overview: medical records"><figcaption>Overview 2</figcaption></figure>
+      <figure><img loading="lazy" width="700" height="1474" src="../../assets/h/intro3.png" alt="Overview: get started"><figcaption>Overview 3</figcaption></figure>
+    </div></div>
+
+  <div class="group"><h3>Role first, then trust</h3><p>Users pick a role before logging in. Doctors and hospitals also verify a licence, a gate the patient side doesn’t need.</p>
+    <div class="rail">
+      <figure><img loading="lazy" width="700" height="1474" src="../../assets/h/role.png" alt="Select role"><figcaption>Select role</figcaption></figure>
+      <figure><img loading="lazy" width="700" height="1474" src="../../assets/h/login.png" alt="Login"><figcaption>Log in</figcaption></figure>
+      <figure><img loading="lazy" width="700" height="1474" src="../../assets/h/signup.png" alt="Sign up"><figcaption>Sign up</figcaption></figure>
+      <figure><img loading="lazy" width="700" height="1474" src="../../assets/h/verify.png" alt="Verify licence"><figcaption>Verify licence</figcaption></figure>
+      <figure><img loading="lazy" width="700" height="1474" src="../../assets/h/upload.png" alt="Licence uploading"><figcaption>Uploading</figcaption></figure>
+    </div></div>
+
+  <div class="group"><h3>Patient: book, move, cancel</h3><p>From search to a confirmed slot, and back out just as easily. Cancelling and rescheduling ask for a reason, which gives hospitals useful context.</p>
+    <div class="rail">
+      <figure><img loading="lazy" width="700" height="1474" src="../../assets/h/home.png" alt="Patient home"><figcaption>Home</figcaption></figure>
+      <figure><img loading="lazy" width="700" height="1474" src="../../assets/h/search.png" alt="Searching"><figcaption>Search</figcaption></figure>
+      <figure><img loading="lazy" width="700" height="1474" src="../../assets/h/notfound.png" alt="No results"><figcaption>Not found</figcaption></figure>
+      <figure><img loading="lazy" width="700" height="1474" src="../../assets/h/notify.png" alt="Notifications"><figcaption>Notifications</figcaption></figure>
+      <figure><img loading="lazy" width="700" height="1474" src="../../assets/h/doctors.png" alt="Doctor results"><figcaption>Results</figcaption></figure>
+      <figure><img loading="lazy" width="700" height="1474" src="../../assets/h/profile.png" alt="Doctor profile"><figcaption>Doctor profile</figcaption></figure>
+      <figure><img loading="lazy" width="700" height="1474" src="../../assets/h/summary.png" alt="Review summary"><figcaption>Review</figcaption></figure>
+      <figure><img loading="lazy" width="700" height="1474" src="../../assets/h/booked.png" alt="Booking confirmed"><figcaption>Booked</figcaption></figure>
+      <figure><img loading="lazy" width="700" height="1474" src="../../assets/h/myappt.png" alt="My appointments"><figcaption>My appointments</figcaption></figure>
+      <figure><img loading="lazy" width="700" height="1474" src="../../assets/h/reason.png" alt="Reason for change"><figcaption>Why the change?</figcaption></figure>
+      <figure><img loading="lazy" width="700" height="1474" src="../../assets/h/cancel.png" alt="Confirm cancel"><figcaption>Confirm cancel</figcaption></figure>
+      <figure><img loading="lazy" width="700" height="1474" src="../../assets/h/cancelled.png" alt="Cancelled"><figcaption>Cancelled</figcaption></figure>
+      <figure><img loading="lazy" width="700" height="1474" src="../../assets/h/reports.png" alt="Medical reports"><figcaption>Medical reports</figcaption></figure>
+      <figure><img loading="lazy" width="700" height="1474" src="../../assets/h/download.png" alt="Download report"><figcaption>Download</figcaption></figure>
+    </div></div>
+
+  <div class="group"><h3>Doctor: today at a glance</h3><p>The schedule sits up front with a one-tap “Are you on time?”, then patient history, queries, community chat and articles.</p>
+    <div class="rail">
+      <figure><img loading="lazy" width="700" height="1474" src="../../assets/h/dhome.png" alt="Doctor home"><figcaption>Home</figcaption></figure>
+      <figure><img loading="lazy" width="700" height="1474" src="../../assets/h/dcalls.png" alt="Called queries"><figcaption>Calls</figcaption></figure>
+      <figure><img loading="lazy" width="700" height="1474" src="../../assets/h/dchats.png" alt="Chat queries"><figcaption>Queries</figcaption></figure>
+      <figure><img loading="lazy" width="700" height="1474" src="../../assets/h/dchat.png" alt="Patient chat"><figcaption>Chat</figcaption></figure>
+      <figure><img loading="lazy" width="700" height="1474" src="../../assets/h/accept.png" alt="Accept appointment"><figcaption>Accept or cancel</figcaption></figure>
+      <figure><img loading="lazy" width="700" height="1474" src="../../assets/h/community.png" alt="Community chat"><figcaption>Community</figcaption></figure>
+      <figure><img loading="lazy" width="700" height="1474" src="../../assets/h/article.png" alt="Articles"><figcaption>Articles</figcaption></figure>
+    </div></div>
+
+  <div class="group"><h3>Hospital: one control room</h3><p>Online and offline requests in one place, with doctor availability, patient records and a single queue for queries.</p>
+    <div class="rail">
+      <figure><img loading="lazy" width="700" height="1474" src="../../assets/h/hhome.png" alt="Hospital home"><figcaption>Requests</figcaption></figure>
+      <figure><img loading="lazy" width="700" height="1474" src="../../assets/h/hschedule.png" alt="Hospital schedule"><figcaption>Schedule</figcaption></figure>
+      <figure><img loading="lazy" width="700" height="1474" src="../../assets/h/hrecord.png" alt="Patient record"><figcaption>Patient record</figcaption></figure>
+      <figure><img loading="lazy" width="700" height="1474" src="../../assets/h/hqueries.png" alt="Hospital queries"><figcaption>Queries</figcaption></figure>
+    </div></div>
+</section>
+
+<section class="ch alt" id="outcome">
+  <h2>Decisions that mattered.</h2>
+  <div class="cols" style="--n:4">
+    <div><h3>Role-first entry</h3><p>One app for three audiences only works if each sees a tailored home from the first tap.</p></div>
+    <div><h3>Trust before access</h3><p>Licence checks for doctors and hospitals protect patients without adding friction for them.</p></div>
+    <div><h3>The in-between states</h3><p>Empty results, confirmations, cancel flows and share sheets are where an app feels cared for.</p></div>
+    <div><h3>Capture the why</h3><p>A reason on reschedule and cancel turns an annoying moment into useful data.</p></div>
+  </div>
+  <h3 style="margin-top:88px">With another sprint</h3>
+  <div class="cols" style="--n:4;margin-top:24px">
+    <div><h4>Test with clinicians</h4><p>Moderated sessions with doctors and hospital coordinators.</p></div>
+    <div><h4>Accessibility pass</h4><p>Check contrast on light-blue surfaces and small text sizes.</p></div>
+    <div><h4>AI conversation design</h4><p>Define tone, hand-off to a human doctor and clear limits.</p></div>
+    <div><h4>Dark mode and languages</h4><p>Extend the system for night rounds and regional languages.</p></div>
+  </div>
+</section>
+</main>
+</div>
+
+<a class="next" href="../travelly/index.html"><span>Next case study</span><strong>Travelly →</strong></a>
+
+<script src="../case.js"></script>
+<script>
+const li = a => '<ul>' + a.map(x => `<li>${x}</li>`).join('') + '</ul>';
+
+$('#connect').onclick = function () {
+  const on = $('#tri').classList.toggle('on');
+  this.setAttribute('aria-pressed', on);
+  this.firstChild.textContent = on ? 'Connected. Undo ' : 'Connect them ';
+};
+
+const P = [
+  ['ayesha','Ayesha Sharma','The busy patient','I just want to manage my health like I manage my meetings: efficiently and digitally.','29 · HR manager · Gujarat, India',
+    ['Book without phone calls','Keep all records in one place','Check past prescriptions quickly'],
+    ['Losing paper prescriptions','Booking during office hours','Long waits at clinics'],
+    ['One-click booking','Appointment reminders','Digital prescriptions and reports']],
+  ['shalini','Dr. Shalini Patel','Patient coordinator','An organised hospital means healthier, happier patients.','36 · Admin staff · India',
+    ['Connect patients to the right doctor','Reduce manual entry and missed appointments','Coordinate smoothly'],
+    ['Managing schedules by hand','Too many booking calls','Histories lost across departments'],
+    ['A schedule dashboard','Confirm, reschedule or cancel','Easy access to records']],
+  ['arvind','Dr. Arvind Kumar','Medicine specialist','If I can bank from my phone, I should be able to manage my clinic from it too.','42 · Internal medicine · Mumbai, India',
+    ['Track daily appointments','Open patient history fast','Get second opinions from peers'],
+    ['Juggling several hospitals','No central record system','Repetitive paperwork'],
+    ['A daily schedule view','Peer chat for cases','Records on the phone during rounds']]
+];
+tabs('people', P.map(p => p[1]), i => {
+  const [img, name, role, quote, facts, goals, pains, needs] = P[i];
+  $('#persona').innerHTML = `<img src="../../assets/h/${img}.jpg" alt="${name}">
+    <div><q>${quote}</q><p class="facts">${role} · ${facts}</p>
+    <div class="cols"><div><h4>Goals</h4>${li(goals)}</div><div><h4>Pain points</h4>${li(pains)}</div><div><h4>Needs</h4>${li(needs)}</div></div></div>`;
+});
+
+/* journey: [stage, mood 0..1, what happens, hope] */
+const J = [
+  ['Onboarding', .62, ['Excited about the app','Unsure how it works for me'], 'I hope this app helps me get online appointment slots.'],
+  ['Profile setup', .46, ['Log in or sign up','Forgot password'], 'Next time it should be quick and easy.'],
+  ['Find a slot', .14, ['Look for an empty slot','Request an emergency booking'], 'I hope I get a free slot today.'],
+  ['Book', .68, ['Booked successfully','Reschedule or cancel easily','Booking is free'], 'Nice, no waiting for my turn.'],
+  ['No paper files', .84, ['No reports to carry','Files available any time'], 'I hope my reports are there whenever I need them.'],
+  ['Query solved', .96, ['Solve queries online','No trip to the clinic'], 'When my query is solved.']
+];
+const pts = J.map((s, i) => [i * 100 + 50, 200 - s[1] * 180]);
+$('#curve').setAttribute('d', pts.reduce((d, [x, y], i) => i ? d + ` C${pts[i-1][0]+50} ${pts[i-1][1]},${x-50} ${y},${x} ${y}` : `M${x} ${y}`, ''));
+function moment(i) {
+  const [name, , does, hope] = J[i];
+  $$('#stages button').forEach((b, j) => b.setAttribute('aria-pressed', i === j));
+  $('#mark').setAttribute('x1', pts[i][0]); $('#mark').setAttribute('x2', pts[i][0]);
+  $('#moment').innerHTML = `<q>${hope}</q><div><h4>${name}</h4>${li(does)}</div>`;
+}
+J.forEach((s, i) => {
+  const b = Object.assign(document.createElement('button'), { textContent: s[0], type: 'button' });
+  b.onclick = () => moment(i);
+  $('#stages').append(b);
+});
+moment(2);
+
+const F = {
+  Patient: [['Entry', ['Select role','Existing or new?','Phone sign-up','OTP','Home']],
+    ['Header', ['Search','Doctors / hospitals','Information'], ['Menu','Edit or share profile','Settings','Log out'], ['Notifications']],
+    ['Home body', ['Specialty','Doctor list','Doctor information'], ['Recently visited']],
+    ['Appointment', ['Book','Date and time','Review','Success or failed']],
+    ['Files', ['Storage','Upload, photo, download, share','Delete or rename']],
+    ['Help', ['Query','Solved by hospital'], ['Chat with AI']]],
+  Doctor: [['Entry', ['Select role','Registration','Upload licence','Home']],
+    ['Home body', ['Today’s schedule','“Are you on time?”','Yes or call'], ['Past patients']],
+    ['Search', ['Search','Hospital list','Hospital information']],
+    ['Weekly schedule', ['Calendar and hospitals','Select hospital','Accept with reasons','Call or cancel']],
+    ['Menu', ['Edit or share profile','Settings','Log out']],
+    ['Learning and peers', ['Articles','Article page'], ['Community chat','Doctor list','Chat']]],
+  Hospital: [['Entry', ['Select role','Registration','Upload licence','Home']],
+    ['Home body', ['Offline booking','Add user and availability','Ask doctor'], ['Online requests','Ask doctor to accept'], ['Past patients']],
+    ['Doctor schedules', ['Settings','Date','Time']],
+    ['Queries', ['Patient questions','Query page']],
+    ['Patient files', ['Storage','Search patient','Open folder']],
+    ['Header', ['Search','Doctors / hospitals','Information'], ['Menu','Profile','Settings','Log out'], ['Notifications']]]
+};
+const roles = Object.keys(F);
+tabs('flows', roles, i => {
+  $('#flow').innerHTML = F[roles[i]].map(([name, ...paths]) =>
+    `<div class="branch"><h3 style="font-size:24px">${name}</h3><div>${paths.map(p => `<div class="path">${p.map(x => `<span>${x}</span>`).join('')}</div>`).join('')}</div></div>`).join('');
+});
+
+$$('.sw button').forEach(b => b.onclick = () => {
+  const hex = b.textContent.match(/#\w{6}/)[0];
+  navigator.clipboard?.writeText(hex).then(() => $('#copied').textContent = hex + ' copied', () => {});
+});
+</script>
+<script src="../../play.js"></script>
+</body>
+</html>

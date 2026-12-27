@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Travelly case study — Aryan Parmar</title>
+<meta name="description" content="Travelly: redesigning a Belgrade travel agency's website.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23ff4d14'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Instrument+Sans:wght@400;500;600&family=Poppins:wght@300;700&family=Yellowtail&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../brand.css">
+<link rel="stylesheet" href="../case.css">
+<link rel="stylesheet" href="../../play.css">
+<style>
+:root{--hue:var(--travelly);--on:var(--ink);--next:var(--healio);--next-on:#fff}
+.time{display:grid;grid-template-columns:repeat(7,1fr);margin-top:48px;border-top:3px solid var(--ink)}
+.time li{padding:18px 8px 0 0;position:relative;font-weight:600;font-size:15px}
+.time li::before{content:"";position:absolute;top:-9px;left:0;width:15px;height:15px;background:var(--signal)}
+.time b{display:block;font:800 clamp(24px,2.8vw,42px) var(--display);font-stretch:78%}
+.media li{display:grid;grid-template-columns:100px 1fr 48px;gap:12px;align-items:center;border:0}
+.media i{height:22px;background:var(--ink);width:var(--w)}
+.mood{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,72px);margin-top:48px;align-items:end}
+.mood .words{font:800 clamp(36px,5vw,76px)/1 var(--display);font-stretch:78%}
+.bpview{margin-inline:auto;transition:max-width .6s var(--ease)}
+.notes{margin-top:28px}
+.specimen ul{font-family:Poppins,sans-serif}
+@media(max-width:900px){.time{grid-template-columns:1fr 1fr;row-gap:24px;border:0}.time li{border-top:3px solid var(--ink)}.mood{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<a class="skip" href="#problem">Skip to content</a>
+<header class="top">
+  <a class="me" href="../../index.html">Aryan Parmar</a>
+  <nav aria-label="Main"><a href="../../index.html#work">Work</a><a href="../../index.html#about">About</a><a href="../../index.html#contact">Contact</a><a class="cv" href="../../assets/Aryan-Parmar-Resume.pdf" download>Résumé ↓</a></nav>
+</header>
+
+<header class="cover">
+  <h1>Travelly</h1>
+  <p class="lede">Redesigning a Belgrade travel agency’s website so people stay, trust it and book the trip.</p>
+  <dl>
+    <div><dt>My role</dt><dd>UI/UX designer</dd></div>
+    <div><dt>Client</dt><dd>Travelly D.O.O, Belgrade</dd></div>
+    <div><dt>Timeline</dt><dd>Apr–Jun 2021</dd></div>
+    <div><dt>Delivered</dt><dd>Research, wireframes, UI, responsive, style guide</dd></div>
+  </dl>
+  <div class="hero-art" aria-hidden="true">
+    <span class="win"><img src="../../assets/t/home.jpg" alt=""></span><span class="win"><img src="../../assets/t/dest.jpg" alt=""></span><span class="win"><img src="../../assets/t/offer.jpg" alt=""></span>
+  </div>
+</header>
+
+<div class="layout">
+<nav class="index" aria-label="Chapters"><ol>
+  <li><a href="#problem">Problem</a></li><li><a href="#research">Plan</a></li><li><a href="#people">People</a></li><li><a href="#system">Visual system</a></li><li><a href="#wireframes">Wireframes</a></li><li><a href="#responsive">Responsive</a></li><li><a href="#screens">Details</a></li><li><a href="#outcome">Takeaways</a></li>
+</ol></nav>
+
+<main>
+<section class="ch" id="problem">
+  <h2>A travel agency stuck in the past.</h2>
+  <p>Travelly sells group tours and all-in-one packages with partners around the world, but sold them almost entirely in store. The website was meant to change that.</p>
+  <p>The old site looked dated and was far too complicated: cluttered text, old-fashioned images and the wrong tone for the people Travelly wanted to reach.</p>
+  <div class="cols">
+    <div><span class="num">30%</span><p>Lower bounce rate within six months of launch. A target from the brief.</p></div>
+    <div><span class="num">15%</span><p>More visitors converting, alongside the client’s marketing. A target from the brief.</p></div>
+    <div><span class="num">3–14</span><p>Days per trip, sold by 10 full-time staff and freelance agents worldwide.</p></div>
+  </div>
+  <p class="note">The goal: attract people with great offers, make them want to stay and book, then up-sell tours and services, and over time move more of the business online.</p>
+</section>
+
+<section class="ch alt" id="research">
+  <h2>Ten weeks, seven stops.</h2>
+  <p>Research first, then wireframes, then full UI for four key pages. Presented on 30 May, revised, and delivered on 17 June.</p>
+  <ol class="time">
+    <li><b>06.04</b>Planning</li><li><b>10.04</b>Research</li><li><b>22.04</b>Audience</li><li><b>01.05</b>Design</li><li><b>30.05</b>Presentation</li><li><b>01.06</b>Revision</li><li><b>17.06</b>Delivery</li>
+  </ol>
+</section>
+
+<section class="ch" id="people">
+  <h2>Who’s buying the ticket?</h2>
+  <p>A wide, social-first audience in Belgrade, mostly people with everyday jobs and freelancers, who see the world through their phones.</p>
+  <div class="cols">
+    <div><h3>Who</h3><ul><li>Ages 20 to 70</li><li>60% women, 40% men</li><li>Mostly lower-income jobs, plus small business owners and freelancers</li></ul></div>
+    <div><h3>Their day</h3><ul><li>Social media</li><li>Daily commute to work</li><li>Eating healthy</li><li>Working out in the afternoon</li></ul></div>
+    <div><h3>Where they scroll</h3><ul class="media"><li>Instagram<i style="--w:100%"></i>60%</li><li>YouTube<i style="--w:33%"></i>20%</li><li>Twitter<i style="--w:17%"></i>10%</li><li>TikTok<i style="--w:17%"></i>10%</li></ul></div>
+  </div>
+  <h3 style="margin-top:88px">What it meant for the design</h3>
+  <div class="cols" style="--n:4;margin-top:24px">
+    <div><h4>Image-led</h4><p>An Instagram-first audience expects beautiful photography, so destinations lead every page.</p></div>
+    <div><h4>Honest prices</h4><p>Budget-conscious travellers need “From $1250” visible before they click.</p></div>
+    <div><h4>Scannable</h4><p>Short intros, clear icons and white space replace the old wall of copy.</p></div>
+    <div><h4>Built for phones</h4><p>A commuting audience means a real phone layout, not an afterthought.</p></div>
+  </div>
+</section>
+
+<section class="ch alt" id="system">
+  <h2>Sea, sand and golden hour.</h2>
+  <div class="mood">
+    <img src="../../assets/t/mood.jpg" alt="Mood board of turquoise water, warm cliffs and wide skies" loading="lazy">
+    <div><p class="words">Wanderlust. Calm. Sun-kissed. Adventure. Effortless.</p><p class="say">Cool sea blues balanced with sun-warmed sand and earth.</p></div>
+  </div>
+  <div class="sw">
+    <button style="background:#64b3c8">Main blue<br>#64B3C8</button>
+    <button style="background:#6ed6f2">Hover blue<br>#6ED6F2</button>
+    <button style="background:#303030;color:#fff">Almost black<br>#303030</button>
+    <button style="background:#808080">Dark grey<br>#808080</button>
+    <button style="background:#cecece">Light grey<br>#CECECE</button>
+    <button style="background:#fed242">Star<br>#FED242</button>
+    <button style="background:#ffab91">Peach<br>#FFAB91</button>
+  </div>
+  <p class="sr" role="status" id="copied"></p>
+  <div class="specimen">
+    <div class="aa" style="font-family:Yellowtail,cursive;font-weight:400">Aa</div>
+    <ul>
+      <li><b style="font-size:28px">Poppins Bold</b><span>36 / 24 / 18 pt</span></li>
+      <li><span style="font-weight:300;font-size:22px">Poppins Light</span><span>24 / 18 / 16 pt</span></li>
+      <li><span style="font-family:Yellowtail,cursive;font-size:34px">Script display</span><span>80 – 200 pt</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="ch" id="wireframes">
+  <h2>Grey boxes to postcard.</h2>
+  <p>Drag the slider to wipe between wireframe and final design. Scroll inside the frame to see the whole page.</p>
+  <div class="tabs" data-tabs="pages"></div>
+  <div class="frame"><div class="scroller" id="cview" tabindex="0"><div class="compare" id="compare"><img id="cw" alt=""><img id="cd" alt=""></div></div></div>
+  <label class="range">Wireframe <input type="range" id="wipe" min="0" max="100" value="50" aria-label="Wipe between wireframe and design"> Design</label>
+  <div class="cols notes" id="notes"></div>
+</section>
+
+<section class="ch alt" id="responsive">
+  <h2>Same trip, any screen.</h2>
+  <p>The home page was designed at four breakpoints so developers could build it without guesswork.</p>
+  <div class="tabs" data-tabs="bp"></div>
+  <div class="frame bpview" id="bpframe"><div class="scroller" tabindex="0"><img id="bpimg" alt=""></div></div>
+</section>
+
+<section class="ch" id="screens">
+  <h2>Small things that sell the trip.</h2>
+  <div class="cols">
+    <div><h3>Hero and search</h3><p>A full-bleed destination, one clear call to action and filters right below it.</p></div>
+    <div><h3>Offer cards</h3><p>Stars, length of stay, icons and price: everything needed to decide, in one card.</p></div>
+    <div><h3>Trip categories</h3><p>Wellness, cruises and skiing, for travellers who browse by mood.</p></div>
+    <div><h3>Top destinations</h3><p>A rhythm of imagery and short copy that invites exploring.</p></div>
+    <div><h3>Exchange rates</h3><p>Six currencies up front, practical for a Balkan audience planning trips abroad.</p></div>
+    <div><h3>Three-step payment</h3><p>Trip details, payment, confirmation, with the current step highlighted.</p></div>
+  </div>
+</section>
+
+<section class="ch alt" id="outcome">
+  <h2>Delivered, ready for take-off.</h2>
+  <div class="cols" style="--n:2">
+    <div><h3>What I delivered</h3><ul><li>Research, mood board and audience insights</li><li>Wireframes for Home, Destination, Selected offer and Payment</li><li>Full UI design for all four pages</li><li>Responsive home page at four breakpoints</li><li>Style guide: colour, type, logo and icons</li></ul></div>
+    <div><h3>What I took away</h3><ul><li><b>Start with the brief’s numbers.</b> Bounce-rate and conversion targets turned taste into testable decisions.</li><li><b>Let photography lead.</b> For travel the image sells first; the UI should get out of its way.</li><li><b>Design the whole journey.</b> Offer, destination, hotel and payment should feel like one trip.</li></ul></div>
+  </div>
+</section>
+</main>
+</div>
+
+<a class="next" href="../healio/index.html"><span>Next case study</span><strong>Healio →</strong></a>
+
+<script src="../case.js"></script>
+<script>
+const A = '../../assets/t/';
+const PAGES = [
+  ['Home', 'home', [['Hero that sells the dream','A full-width destination with one primary action and a filter bar.'],['Offers up front','“First minute” and “last minute” offers with price, stars and trip length.'],['Browse by region','Europe, Africa, Asia and the Americas, then categories, testimonials and partners.']]],
+  ['Destination', 'dest', [['City first','A cinematic Paris hero leads into an “About” intro.'],['Activities as icons','One line-icon family keeps them scannable.'],['Stay options','Hotels sit right under the city story, so deciding and booking stay close.']]],
+  ['Selected offer', 'offer', [['Gallery you can scan','A photo strip shows rooms before the details.'],['Features as icons','Parking, gym, pool and Wi-Fi visible at a glance.'],['Booking panel','Dates, room, guests and services in one compact form beside the price.']]],
+  ['Payment', 'pay', [['Three clear steps','Trip details, payment, confirmation.'],['A summary you can trust','Hotel, people, room, excursions and total in one card.'],['Reassurance below','A free-quote prompt and exchange rates keep people engaged.']]]
+];
+const wipe = $('#wipe');
+wipe.oninput = () => $('#compare').style.setProperty('--x', wipe.value + '%');
+tabs('pages', PAGES.map(p => p[0]), i => {
+  const [name, key, notes] = PAGES[i];
+  $('#cw').src = `${A}${key}-wf.jpg`; $('#cw').alt = name + ' wireframe';
+  $('#cd').src = `${A}${key}.jpg`; $('#cd').alt = name + ' final design';
+  $('#cview').scrollTop = 0;
+  $('#notes').innerHTML = notes.map(n => `<div><h4>${n[0]}</h4><p>${n[1]}</p></div>`).join('');
+});
+
+const BP = [['Desktop 1440', 1440, 1100], ['Laptop 1024', 1024, 860], ['Tablet 768', 768, 620], ['Phone 375', 375, 375]];
+tabs('bp', BP.map(b => b[0]), i => {
+  const [name, key, width] = BP[i];
+  $('#bpframe').style.maxWidth = width + 'px';
+  $('#bpimg').src = `${A}bp-${key}.jpg`; $('#bpimg').alt = 'Home page, ' + name;
+  $('#bpframe .scroller').scrollTop = 0;
+});
+
+$$('.sw button').forEach(b => b.onclick = () => {
+  const hex = b.textContent.match(/#\w{6}/)[0];
+  navigator.clipboard?.writeText(hex).then(() => $('#copied').textContent = hex + ' copied', () => {});
+});
+</script>
+<script src="../../play.js"></script>
+</body>
+</html>

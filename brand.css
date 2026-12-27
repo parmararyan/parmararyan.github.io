@@ -1,0 +1,44 @@
+/* One brand for every page: paper, ink, one signal colour, one grotesk, hairlines, square corners. */
+:root{
+  --paper:#ecebe6; --white:#fbfbf8; --ink:#0f0f0d; --grey:#5c5b55; --rule:#0f0f0d26;
+  --signal:#ff4d14; --healio:#2838e0; --travelly:#ffc933;
+  --display:'Bricolage Grotesque','Arial Narrow',sans-serif; --text:'Instrument Sans',system-ui,sans-serif;
+  --pad:clamp(16px,3.4vw,52px); --ease:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px;-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--ink);font:400 17px/1.55 var(--text);-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+ul,ol{list-style:none}
+:focus-visible{outline:3px solid var(--signal);outline-offset:2px}
+h1,h2,h3,.display{font-family:var(--display);font-weight:800;line-height:.92;letter-spacing:-.005em;font-stretch:78%;text-wrap:balance}
+h2{font-size:clamp(48px,8vw,128px)}
+h3{font-size:clamp(28px,3vw,44px);letter-spacing:-.015em;line-height:1}
+.skip{position:absolute;left:-999px;background:var(--ink);color:#fff;padding:10px 16px;z-index:200}
+.skip:focus{left:8px;top:8px}
+
+.top{position:fixed;inset:0 0 auto;z-index:100;height:56px;display:flex;align-items:stretch;background:var(--paper);border-bottom:1px solid var(--ink);color:var(--ink)}
+.top a{display:flex;align-items:center;padding:0 clamp(10px,1.8vw,26px);text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap;transition:background .2s,color .2s}
+.top .me{margin-right:auto;padding-left:var(--pad);font:800 22px var(--display);font-stretch:80%;letter-spacing:-.02em;gap:10px}
+.top .me::before{content:"";width:14px;height:14px;background:var(--signal);transition:transform .4s var(--ease),border-radius .4s}
+.top .me:hover::before{transform:rotate(90deg);border-radius:50%}
+.top nav{display:flex}
+.top nav a{border-left:1px solid var(--rule)}
+.top nav a:hover{background:var(--ink);color:var(--paper)}
+
+.btn{display:inline-flex;align-items:center;justify-content:space-between;gap:28px;min-height:56px;padding:0 20px;border:1.5px solid currentColor;text-decoration:none;font-weight:600;transition:background .2s,color .2s}
+.btn:hover{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+
+.end{background:var(--signal);padding:clamp(72px,10vw,140px) var(--pad) 0;overflow:hidden}
+.end h2{font-size:clamp(72px,17vw,280px)}
+.end .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:40px}
+.end .mail{display:inline-block;margin-top:28px;font:600 clamp(20px,3.4vw,44px) var(--display);letter-spacing:-.01em;overflow-wrap:anywhere;text-underline-offset:8px;text-decoration-thickness:2px}
+.end footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:88px;padding:20px 0 26px;border-top:1px solid var(--ink);font-size:14px;font-weight:600}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+@media(max-width:620px){.top .me{font-size:18px;gap:7px;padding-right:0}.top .me::before{width:11px;height:11px}.top nav a{padding:0 7px;font-size:13.5px}.top .cv,.top .sk{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:420px){.top .me{font-size:17px;padding-left:12px}.top nav a{padding:0 6px;font-size:13px}}

@@ -1,0 +1,45 @@
+/* The playful layer, shared by every page. Theme: things start loose and settle into place. */
+
+/* a label that follows the pointer and says what will happen */
+.follow{position:fixed;left:0;top:0;z-index:150;pointer-events:none;background:var(--signal);color:var(--ink);font:800 15px/1 var(--display);padding:10px 14px;border-radius:99px;white-space:nowrap;border:1.5px solid var(--ink);scale:0;transition:scale .25s cubic-bezier(.3,1.6,.5,1)}
+.follow.on{scale:1}
+@media(pointer:coarse){.follow{display:none}}
+
+/* giant words you can poke */
+.ltr{display:inline-block;white-space:pre}
+.ltr.hop{animation:hop .7s cubic-bezier(.3,1.4,.5,1)}
+@keyframes hop{
+  30%{translate:0 -.14em;rotate:var(--r);scale:.94 1.08}
+  55%{translate:0 .025em;scale:1.06 .94}
+  75%{translate:0 -.03em;rotate:calc(var(--r)*-.3)}
+}
+.word{display:inline-block;white-space:nowrap}
+
+.bit{position:fixed;left:0;top:0;width:14px;height:14px;z-index:160;pointer-events:none}
+
+/* tape between the hero and the work */
+.tape{position:relative;z-index:3;background:var(--ink);color:var(--paper);rotate:-2deg;margin:-34px -3vw;padding:14px 0;overflow:hidden}
+.tape .run{display:flex;width:max-content;will-change:transform}
+.tape span{display:flex;align-items:center;gap:14px;padding-right:56px;font:800 clamp(24px,3.4vw,46px)/1.1 var(--display);font-stretch:78%;white-space:nowrap}
+.tape s{text-decoration-color:var(--signal);text-decoration-thickness:4px;opacity:.55}
+.tape b{color:var(--signal);font-weight:800}
+.tape span::after{content:"";width:16px;height:16px;background:var(--signal);margin-left:42px;rotate:45deg}
+
+/* screens sit crooked until you reach for them */
+.rail figure{rotate:-2.5deg;transition:rotate .45s cubic-bezier(.3,1.6,.5,1),translate .45s cubic-bezier(.3,1.6,.5,1)}
+.rail figure:nth-child(even){rotate:2deg;translate:0 14px}
+.rail figure:nth-child(3n){rotate:-1deg}
+.rail figure:hover,.rail figure:focus-within{rotate:0deg;translate:0 -6px}
+
+.progress{position:fixed;left:0;top:56px;height:5px;width:100%;background:var(--signal);transform-origin:left;scale:0 1;z-index:99;pointer-events:none}
+
+.persona>img{animation:pop .6s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{from{scale:.6;rotate:-14deg}}
+.cols .num{transition:rotate .4s cubic-bezier(.3,1.6,.5,1);transform-origin:left bottom;width:max-content}
+.cols>div:hover .num{rotate:-6deg}
+.note{rotate:-1.2deg;transition:rotate .4s cubic-bezier(.3,1.6,.5,1)}
+.note:hover{rotate:0deg}
+.btn span{transition:translate .3s cubic-bezier(.3,1.6,.5,1)}
+.btn:hover span{translate:6px 0}
+
+@media(prefers-reduced-motion:reduce){.follow,.bit{display:none}.rail figure,.note{rotate:none;translate:none}.tape .run{width:auto;flex-wrap:wrap}}

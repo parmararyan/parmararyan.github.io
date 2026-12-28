@@ -41,7 +41,7 @@
   window.burst = el => {
     if (calm) return;
     const r = el.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
-    const hues = ['#ff4d14', '#2838e0', '#ffc933', '#0f0f0d'];
+    const hues = ['#ff5a1f', '#2b3cff', '#ffc233', '#0c0c0b'];
     for (let i = 0; i < 34; i++) {
       const b = document.createElement('i');
       b.className = 'bit';

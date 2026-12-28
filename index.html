@@ -3,141 +3,255 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Aryan Parmar — UI/UX Designer</title>
-<meta name="description" content="Aryan Parmar is a UI/UX designer who turns messy flows into obvious ones. Case studies: Healio and Travelly.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23ff4d14'/%3E%3C/svg%3E">
+<title>Aryan Parmar — Product, brand &amp; graphic designer</title>
+<meta name="description" content="Aryan Parmar designs product interfaces, event identities, social graphics and email. See Healio, Travelly and Innovation Day 2026.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='8' fill='%23d4ff3f'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="brand.css">
-<link rel="stylesheet" href="home.css">
-<link rel="stylesheet" href="play.css">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Crimson+Text&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.className = 'js' + (sessionStorage.seen ? ' seen' : '');</script>
 </head>
 <body>
-<a class="skip" href="#work">Skip to work</a>
-<header class="top">
-  <a class="me" href="#top">Aryan Parmar</a>
-  <nav aria-label="Main">
-    <a href="#work">Work</a>
-    <a class="sk" href="#skills">Skills</a>
+<a class="skip" href="#index">Skip to work</a>
+
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="l-frame" id="lframe"></div>
+  <div class="l-row"><span>Aryan Parmar</span><span class="l-num" id="lnum">0</span></div>
+  <div class="l-bar"><i id="lbar"></i></div>
+</div>
+
+<div class="cursor" id="cursor" aria-hidden="true"><span></span></div>
+
+<header class="nav">
+  <a class="logo" href="#top" aria-label="Aryan Parmar, back to top">AP<i></i></a>
+  <nav class="pill" aria-label="Main">
+    <span class="hl" aria-hidden="true"></span>
+    <a href="#work">Product</a>
+    <a href="#identity">Identity</a>
+    <a href="#graphics">Graphics</a>
+    <a href="#email">Email</a>
     <a href="#about">About</a>
     <a href="#contact">Contact</a>
-    <a class="cv" href="assets/Aryan-Parmar-Resume.pdf" download>Résumé ↓</a>
   </nav>
+  <button class="sound" id="sound" aria-pressed="false" aria-label="Interface sounds"><i></i><i></i><i></i><i></i></button>
 </header>
 
 <main id="top">
-<section class="hero">
-  <h1 aria-label="I turn messy into obvious.">
-    <span aria-hidden="true">I turn <span class="messy"><i>m</i><i>e</i><i>s</i><i>s</i><i>y</i></span></span>
-    <span aria-hidden="true">into <span class="obv">obvious.</span></span>
-  </h1>
-  <div class="intro">
-    <p><b>Aryan Parmar</b>, UI/UX designer at Kitchen 365. Nearly three years of user flows, wireframes, Figma prototypes and design systems for the web.</p>
-    <button class="tidy" id="tidy" aria-pressed="false">
-      <span class="knob" aria-hidden="true"></span>
-      <span class="t">Tidy up my desk</span>
-    </button>
-  </div>
 
-  <div class="desk" id="desk" aria-label="Screens from my projects. Drag them around, or tidy them up.">
-    <a class="pc" data-m="4,22,-13" href="work/healio/index.html#screens" data-l="Healio · patient"><img src="assets/h/home.png" alt="Healio patient home screen" draggable="false"></a>
-    <a class="pc wide" data-m="12,4,6" href="work/travelly/index.html#screens" data-l="Travelly · home"><span class="crop"><img src="assets/t/home.jpg" alt="Travelly home page design" draggable="false"></span></a>
-    <a class="pc" data-m="29,30,9" href="work/healio/index.html#wireframes" data-l="Healio · wireframe"><img src="assets/h/wf1.png" alt="Healio low fidelity wireframe" draggable="false"></a>
-    <a class="pc" data-m="42,2,-7" href="work/healio/index.html#screens" data-l="Healio · doctor"><img src="assets/h/dhome.png" alt="Healio doctor home screen" draggable="false"></a>
-    <a class="pc wide" data-m="49,36,-5" href="work/travelly/index.html#wireframes" data-l="Travelly · wireframe"><span class="crop"><img src="assets/t/dest-wf.jpg" alt="Travelly destination wireframe" draggable="false"></span></a>
-    <a class="pc" data-m="66,12,14" href="work/travelly/index.html#responsive" data-l="Travelly · phone"><span class="mob"><img src="assets/t/bp-375.jpg" alt="Travelly phone layout" draggable="false"></span></a>
-    <a class="pc" data-m="76,30,-10" href="work/healio/index.html#screens" data-l="Healio · booking"><img src="assets/h/booked.png" alt="Healio booking confirmation" draggable="false"></a>
-    <a class="pc" data-m="84,0,5" href="work/healio/index.html#screens" data-l="Healio · hospital"><img src="assets/h/hhome.png" alt="Healio hospital home screen" draggable="false"></a>
+<!-- 1. HERO -->
+<section class="hero" id="hero" data-dark>
+  <div class="trail" id="trail" aria-hidden="true"></div>
+  <p class="h-top mono"><span>UI/UX designer at Kitchen 365</span><span>Product · Identity · Graphics · Email</span><span><span class="clock">--:--</span> IST</span></p>
+  <h1 class="name" aria-label="Aryan Parmar">
+    <span class="line" aria-hidden="true">ARYAN</span>
+    <span class="line" aria-hidden="true">PARMAR</span>
+  </h1>
+  <div class="h-bot">
+    <p>I design the <em class="swap" id="swap">screen</em>,<br>and everything people see around it.</p>
+    <span class="mono hint"><span class="fine">Move your mouse — throw my work around</span><span class="coarse">Tap anywhere — throw my work around</span></span>
+    <a class="mag round" href="#index" data-sound><span>Scroll<br>↓</span></a>
   </div>
 </section>
 
-<div class="tape" aria-label="Before and after, from my case studies"><div class="run"><span><s>Phone-tag</s> → <b>one chat</b></span><span><s>Cluttered text</s> → <b>scannable pages</b></span><span><s>Paper files</s> → <b>one folder</b></span><span><s>Dated look</s> → <b>golden hour</b></span><span><s>Grey boxes</s> → <b>finished screens</b></span><span><s>Three silos</s> → <b>one app</b></span></div></div>
+<!-- 2. REEL -->
+<section class="reel" id="reel" data-dark aria-label="A wall of my work">
+  <div class="sticky">
+    <div class="wall" id="wall" aria-hidden="true"></div>
+    <h2 class="reel-t"><span>One designer.</span><span>Four crafts.</span></h2>
+  </div>
+</section>
 
-<section id="work" aria-label="Selected work">
-  <article class="case healio">
-    <header>
+<!-- 3. STATEMENT -->
+<section class="say">
+  <p id="say">I’m Aryan. I studied computer science <span class="chip" style="--i:url(assets/h/home.png)"></span> so I design with the build in mind, and I make brands move too: an event identity <span class="chip" style="--i:url(assets/e/post.jpg)"></span> that lives on standees and T-shirts, social posts <span class="chip" style="--i:url(assets/g/quiet.jpg)"></span> and emails <span class="chip" style="--i:url(assets/m/5.jpg)"></span> that sell kitchens.</p>
+</section>
+
+<!-- 4. INDEX -->
+<section class="index" id="index">
+  <p class="eyebrow mono"><span>Index</span><span>Hover, then pick a craft</span></p>
+  <ul>
+    <li><a href="#work" data-img="assets/h/dhome.png" style="--c:#2b3cff;--t:#fff" data-sound><b>01</b><span class="t">Product design</span><span class="d">Healio, Travelly</span></a></li>
+    <li><a href="#identity" data-img="assets/e/standee.jpg" style="--c:#0c0c0b;--t:#ffa41f" data-sound><b>02</b><span class="t">Event identity</span><span class="d">Innovation Day 2026</span></a></li>
+    <li><a href="#graphics" data-img="assets/g/thanksgiving.jpg" style="--c:#ff5a1f;--t:#0c0c0b" data-sound><b>03</b><span class="t">Social graphics</span><span class="d">Carousels &amp; posts</span></a></li>
+    <li><a href="#email" data-img="assets/m/8.jpg" style="--c:#0f3b2c;--t:#d4ff3f" data-sound><b>04</b><span class="t">Email design</span><span class="d">Eight campaigns</span></a></li>
+  </ul>
+  <div class="peek" id="peek" aria-hidden="true"><img src="assets/h/dhome.png" alt=""></div>
+</section>
+
+<!-- 5. PRODUCT -->
+<section class="work" id="work" aria-label="Product design case studies">
+  <article class="proj healio" data-dark>
+    <div class="p-text">
+      <p class="mono">01 — Mobile app · three user roles</p>
       <h2>Healio</h2>
-      <p>One app where patients, doctors and hospitals finally talk to each other.</p>
-    </header>
-    <a class="stage phones" href="work/healio/index.html" aria-label="Open the Healio case study" data-scroll>
-      <img src="assets/h/intro1.png" alt="" loading="lazy">
+      <p class="lede">One app where patients, doctors and hospitals finally talk to each other.</p>
+      <ul class="tags"><li>Audit</li><li>Journey map</li><li>Personas</li><li>Flows</li><li>Wireframes</li><li>UI system</li></ul>
+      <a class="btn mag" href="work/healio/index.html" data-sound><span>Read the case study →</span></a>
+    </div>
+    <a class="p-art phones" href="work/healio/index.html" data-cursor="Open Healio" tabindex="-1" aria-hidden="true">
       <img src="assets/h/myappt.png" alt="" loading="lazy">
       <img src="assets/h/home.png" alt="" loading="lazy">
       <img src="assets/h/dhome.png" alt="" loading="lazy">
-      <img src="assets/h/hhome.png" alt="" loading="lazy">
     </a>
-    <dl>
-      <div><dt>Type</dt><dd>Mobile app, three user roles</dd></div>
-      <div><dt>My role</dt><dd>UI/UX &amp; brand designer</dd></div>
-      <div><dt>Did</dt><dd>Audit, journey map, personas, flows, wireframes, UI system</dd></div>
-      <dd class="go"><a class="btn" href="work/healio/index.html">Read the case study <span>→</span></a></dd>
-    </dl>
   </article>
-
-  <article class="case travelly">
-    <header>
+  <article class="proj travelly">
+    <div class="p-text">
+      <p class="mono">02 — Responsive website redesign</p>
       <h2>Travelly</h2>
-      <p>A Belgrade travel agency’s website, rebuilt so people stay, trust it and book.</p>
-    </header>
-    <a class="stage pages" href="work/travelly/index.html" aria-label="Open the Travelly case study" data-scroll>
+      <p class="lede">A Belgrade travel agency’s website, rebuilt so people stay, trust it and book.</p>
+      <ul class="tags"><li>Research</li><li>Wireframes</li><li>4 pages</li><li>4 breakpoints</li><li>Style guide</li></ul>
+      <a class="btn mag" href="work/travelly/index.html" data-sound><span>Read the case study →</span></a>
+    </div>
+    <a class="p-art windows" href="work/travelly/index.html" data-cursor="Open Travelly" tabindex="-1" aria-hidden="true">
       <span><img src="assets/t/home.jpg" alt="" loading="lazy"></span>
       <span><img src="assets/t/dest.jpg" alt="" loading="lazy"></span>
       <span><img src="assets/t/offer.jpg" alt="" loading="lazy"></span>
     </a>
-    <dl>
-      <div><dt>Type</dt><dd>Responsive website redesign</dd></div>
-      <div><dt>My role</dt><dd>UI/UX designer</dd></div>
-      <div><dt>Did</dt><dd>Audience research, wireframes, four pages, four breakpoints, style guide</dd></div>
-      <dd class="go"><a class="btn" href="work/travelly/index.html">Read the case study <span>→</span></a></dd>
-    </dl>
   </article>
 </section>
 
-<section id="skills" class="skills">
-  <h2>Don’t take my word for it.</h2>
-  <p class="sub">Point at a skill to see where I used it. Click to jump into that part of the case study.</p>
-  <div class="proof">
-    <ul>
-      <li><a href="work/healio/index.html#people" data-img="assets/h/ayesha.jpg" data-cap="Healio: persona of a busy patient">User research</a></li>
-      <li><a href="work/healio/index.html#structure" data-img="assets/h/dchats.png" data-cap="Healio: one flow chart per role">User flows &amp; IA</a></li>
-      <li><a href="work/healio/index.html#wireframes" data-img="assets/h/wf3.png" data-cap="Healio: structure before colour">Wireframing</a></li>
-      <li><a href="work/travelly/index.html#wireframes" data-img="assets/t/offer.jpg" data-cap="Travelly: wireframe to finished page">Visual design</a></li>
-      <li><a href="work/healio/index.html#screens" data-img="assets/h/reason.png" data-cap="Healio: the states in between">Interaction design</a></li>
-      <li><a href="work/travelly/index.html#responsive" data-img="assets/t/bp-375.jpg" data-cap="Travelly: four breakpoints">Responsive layouts</a></li>
-      <li><a href="work/travelly/index.html#system" data-img="assets/t/mood.jpg" data-cap="Travelly: mood board to style guide">Design systems</a></li>
-    </ul>
-    <figure aria-hidden="true"><img id="pimg" src="assets/h/ayesha.jpg" alt=""><figcaption id="pcap">Healio: persona of a busy patient</figcaption></figure>
+<!-- 6. EVENT IDENTITY -->
+<section class="event" id="identity" data-dark>
+  <div class="e-hero">
+    <canvas id="flow" aria-hidden="true"></canvas>
+    <p class="mono">02 — Event branding &amp; visual identity · Kitchen365</p>
+    <h2><img src="assets/e/logo.png" alt="Kitchen365 Innovation Day 2026"></h2>
+    <p class="e-tag"><span>Think.</span> <span>Build.</span> <span>Transform.</span></p>
   </div>
-  <p class="tools"><b>Tools</b> Figma · Adobe XD · Photoshop · Illustrator · Notion · Jira <b>Front-end basics</b> HTML · CSS · JavaScript</p>
+
+  <div class="e-intro">
+    <p class="big rise">A futuristic identity for a company-wide innovation day, built to stretch from a phone screen to a two-metre standee without losing itself.</p>
+    <dl class="moves">
+      <div tabindex="0"><dt>Black + Sultan Gold</dt><dd><b>Why</b> Extends Kitchen365’s existing brand into the event.<br><b>Result</b> Consistent with the company, bolder on the day.</dd></div>
+      <div tabindex="0"><dt>Futuristic type</dt><dd><b>Why</b> Stands for innovation and forward thinking.<br><b>Result</b> A distinct, tech-driven identity.</dd></div>
+      <div tabindex="0"><dt>Fluid holographic forms</dt><dd><b>Why</b> Transformation, creativity and ideas in motion.<br><b>Result</b> A moving visual language across every surface.</dd></div>
+      <div tabindex="0"><dt>Modular layouts</dt><dd><b>Why</b> Has to work on social, print, merch and the venue.<br><b>Result</b> Every touchpoint reads as one system.</dd></div>
+    </dl>
+  </div>
+
+  <div class="e-stand">
+    <figure class="unroll" id="unroll"><img src="assets/e/banner.jpg" alt="Roll-up standee artwork: From idea to impact" loading="lazy"><i></i></figure>
+    <div>
+      <p class="mono">Environment</p>
+      <h3>From idea<br>to impact.</h3>
+      <p>Scroll to unroll the standee. Then see it standing in the venue.</p>
+      <button class="shot" data-zoom="assets/e/standee.jpg" data-cursor="Zoom"><img src="assets/e/standee.jpg" alt="Standee mock-up in a venue" loading="lazy"></button>
+    </div>
+  </div>
+
+  <div class="e-grid">
+    <button class="shot wide" data-zoom="assets/e/invite.jpg" data-cursor="Zoom"><img src="assets/e/invite.jpg" alt="Innovation Day invitation" loading="lazy"><span class="mono">Invitation</span></button>
+    <button class="shot" data-zoom="assets/e/post.jpg" data-cursor="Zoom"><img src="assets/e/post.jpg" alt="Innovation Day announcement post" loading="lazy"><span class="mono">Announcement</span></button>
+    <button class="shot" data-zoom="assets/e/booth-mock.jpg" data-cursor="Zoom"><img src="assets/e/booth-mock.jpg" alt="Photo booth frame mock-up" loading="lazy"><span class="mono">Photo booth</span></button>
+    <button class="shot wide tee" data-zoom="assets/e/tee.jpg" data-cursor="Zoom"><img src="assets/e/tee.jpg" alt="Event T-shirts, Innovation Mode On" loading="lazy"><span class="mono">Merchandise</span></button>
+  </div>
+
+  <div class="booth">
+    <div class="b-text">
+      <p class="mono">Try the system</p>
+      <h3>Step into the booth.</h3>
+      <p>Type your name, add a photo, and the identity builds your post and certificate. Your photo stays in your browser; nothing is uploaded.</p>
+      <label class="field">Your name<input id="bname" maxlength="24" autocomplete="off" placeholder="Type it here"></label>
+      <div class="b-row">
+        <label class="btn mag file"><span>Add your photo</span><input type="file" id="bphoto" accept="image/*"></label>
+        <button class="btn solid mag" id="bsave"><span>Save my post ↓</span></button>
+      </div>
+    </div>
+    <canvas id="bpost" width="1080" height="1512" role="img" aria-label="Your Innovation Day photo booth post"></canvas>
+    <div class="cert" id="cert"><canvas id="bcert" width="1600" height="1131" role="img" aria-label="Your certificate of participation"></canvas><i></i></div>
+  </div>
 </section>
 
-<section id="about" class="about">
-  <h2>Designer with an engineer’s degree.</h2>
-  <p class="sub">I studied computer science, so I design with the build in mind and work closely with developers and marketing teams to get it shipped as intended.</p>
-  <table>
-    <caption class="sr">Experience, education and certificates</caption>
-    <tbody>
-      <tr><th scope="row">Feb 2024 — now</th><td><h3>UI/UX Designer</h3><p>Kitchen 365</p></td><td>User-centred web interfaces, user flows, wireframes and high-fidelity Figma prototypes. I keep the brand consistent across digital platforms.</td></tr>
-      <tr><th scope="row">Dec 2023 — Mar 2024</th><td><h3>UI/UX Design Intern</h3><p>Sarvpriye Foundation</p></td><td>Redesign of the Prakritik e-commerce website: wireframes and layouts that made browsing products easier, with clearer hierarchy and accessibility.</td></tr>
-      <tr><th scope="row">2020 — 2024</th><td><h3>B.Tech, Computer Science</h3><p>Rashtriya Raksha University, Gandhinagar</p></td><td>SPI 7.96</td></tr>
-      <tr><th scope="row">2023</th><td><h3>Google UX Design</h3><p>Professional Certificate</p></td><td>Also from Alison: Diploma in Interaction Design, and Website Design in Adobe XD.</td></tr>
-    </tbody>
-  </table>
+<!-- 7. SOCIAL GRAPHICS -->
+<section class="social" id="graphics">
+  <header>
+    <p class="mono">03 — Social media design</p>
+    <h2>Stop the<br><span class="scrib">scroll.</span></h2>
+    <p class="lede">Campaigns for cabinet brands: swipeable carousels that explain a product, and single posts that stop a thumb.</p>
+  </header>
+
+  <div class="deck">
+    <div class="tabs" id="tabs" role="tablist" aria-label="Carousel posts"></div>
+    <div class="strip" id="strip" tabindex="0" data-cursor="Drag" aria-label="Carousel slides, scroll sideways"></div>
+    <div class="deck-foot">
+      <p id="note"></p>
+      <div class="meter"><i id="meter"></i></div>
+      <button class="arrow mag" id="prev" aria-label="Previous slide" data-sound><span>←</span></button>
+      <button class="arrow mag" id="next" aria-label="Next slide" data-sound><span>→</span></button>
+    </div>
+  </div>
+
+  <div class="belt" data-dir="1">
+    <div class="run">
+      <button data-zoom="assets/g/quiet.jpg" data-cursor="Zoom"><img src="assets/g/quiet.jpg" alt="Prime Cabinetry post: The one that doesn’t shout" loading="lazy"></button>
+      <button data-zoom="assets/g/mlk-dl.jpg" data-cursor="Zoom"><img src="assets/g/mlk-dl.jpg" alt="DL Cabinetry Martin Luther King Jr. Day post" loading="lazy"></button>
+      <button data-zoom="assets/g/dream.jpg" data-cursor="Zoom"><img src="assets/g/dream.jpg" alt="Prime Cabinetry post: My dream kitchen has" loading="lazy"></button>
+      <button data-zoom="assets/g/thanksgiving.jpg" data-cursor="Zoom"><img src="assets/g/thanksgiving.jpg" alt="Thanksgiving post" loading="lazy"></button>
+      <button data-zoom="assets/g/budget.jpg" data-cursor="Zoom"><img src="assets/g/budget.jpg" alt="DL Cabinetry post: Maximize your project budget" loading="lazy"></button>
+    </div>
+  </div>
+  <div class="belt" data-dir="-1">
+    <div class="run">
+      <button data-zoom="assets/g/caramel.jpg" data-cursor="Zoom"><img src="assets/g/caramel.jpg" alt="Cabinet Distribution post: Dark caramel white oak" loading="lazy"></button>
+      <button data-zoom="assets/g/columbus.jpg" data-cursor="Zoom"><img src="assets/g/columbus.jpg" alt="Columbus Day post" loading="lazy"></button>
+      <button data-zoom="assets/g/ontime.jpg" data-cursor="Zoom"><img src="assets/g/ontime.jpg" alt="DL Cabinetry post: On-time cabinets" loading="lazy"></button>
+      <button data-zoom="assets/g/mlk-cd.jpg" data-cursor="Zoom"><img src="assets/g/mlk-cd.jpg" alt="Cabinet Distribution Martin Luther King Jr. Day post" loading="lazy"></button>
+    </div>
+  </div>
 </section>
 
-<section id="contact" class="end">
-  <h2>Say hello.</h2>
-  <a class="mail" href="mailto:aryanparmar1276@gmail.com">aryanparmar1276@gmail.com</a>
-  <div class="row">
-    <button class="btn" id="copy">Copy email <span>⧉</span></button>
-    <a class="btn" href="https://www.linkedin.com/in/aryan-parmar-b91464208" target="_blank" rel="noopener">LinkedIn <span>↗</span></a>
-    <a class="btn" href="assets/Aryan-Parmar-Resume.pdf" download>Résumé <span>↓</span></a>
+<!-- 8. EMAIL -->
+<section class="mail-sec" id="email" data-dark>
+  <header>
+    <p class="mono">04 — Email template design</p>
+    <h2>Inbox,<br>but make it<br>worth opening.</h2>
+    <p class="lede">Eight campaigns: launches, sales, events and product news. Hover one to read it; click to open it full length.</p>
+  </header>
+  <div class="inbox" id="inbox"></div>
+</section>
+
+<!-- 9. ABOUT -->
+<section class="about" id="about">
+  <p class="eyebrow mono"><span>About</span><span>Stickers move — drag them</span></p>
+  <h2 class="rise">A designer with an engineer’s degree.</h2>
+  <div class="stickers" id="stickers">
+    <span style="--x:72%;--y:2%;--r:-8deg;--c:#d4ff3f">Figma</span>
+    <span style="--x:83%;--y:22%;--r:7deg;--c:#ff5a1f">Illustrator</span>
+    <span style="--x:71%;--y:36%;--r:-3deg;--c:#2b3cff;--t:#fff">Photoshop</span>
+    <span style="--x:84%;--y:55%;--r:-12deg;--c:#ffc233">Adobe XD</span>
+    <span style="--x:70%;--y:68%;--r:5deg;--c:#fff">HTML · CSS · JS</span>
+    <span style="--x:81%;--y:82%;--r:10deg;--c:#0c0c0b;--t:#fff">Notion · Jira</span>
+  </div>
+  <ul class="nums">
+    <li><b data-count="2">2</b><span>product case studies</span></li>
+    <li><b data-count="1">1</b><span>event identity, start to finish</span></li>
+    <li><b data-count="14">14</b><span>social posts and carousels shown here</span></li>
+    <li><b data-count="8">8</b><span>email campaigns shown here</span></li>
+  </ul>
+  <ol class="cv">
+    <li><span class="mono">Feb 2024 — now</span><h3>UI/UX Designer</h3><span>Kitchen 365</span><p>User-centred web interfaces, user flows, wireframes and high-fidelity Figma prototypes. I keep the brand consistent across digital platforms.</p></li>
+    <li><span class="mono">Dec 2023 — Mar 2024</span><h3>UI/UX Design Intern</h3><span>Sarvpriye Foundation</span><p>Redesign of the Prakritik e-commerce website with clearer hierarchy and easier browsing.</p></li>
+    <li><span class="mono">2020 — 2024</span><h3>B.Tech, Computer Science</h3><span>Rashtriya Raksha University</span><p>Gandhinagar. SPI 7.96.</p></li>
+    <li><span class="mono">2023</span><h3>Google UX Design</h3><span>Professional Certificate</span><p>Plus Alison: Diploma in Interaction Design, and Website Design in Adobe XD.</p></li>
+  </ol>
+</section>
+
+<!-- 10. CONTACT -->
+<section class="contact" id="contact">
+  <p class="mono">Have a screen, a brand or an event in mind?</p>
+  <h2><a href="mailto:aryanparmar1276@gmail.com" data-cursor="Write to me">Let’s make<br>it obvious.</a></h2>
+  <div class="c-row">
+    <button class="btn solid mag" id="copy" data-sound><span>Copy email</span></button>
+    <a class="btn mag" href="mailto:aryanparmar1276@gmail.com" data-sound><span>aryanparmar1276@gmail.com</span></a>
+    <a class="btn mag" href="https://www.linkedin.com/in/aryan-parmar-b91464208" target="_blank" rel="noopener" data-sound><span>LinkedIn ↗</span></a>
+    <a class="btn mag" href="assets/Aryan-Parmar-Resume.pdf" download data-sound><span>Résumé ↓</span></a>
   </div>
   <p class="sr" role="status" id="status"></p>
-  <footer><span>© 2026 Aryan Parmar</span><a href="#top">Back to top ↑</a></footer>
+  <footer class="mono"><span>© <span id="year">2026</span> Aryan Parmar</span><span><span class="clock">--:--</span> in India</span><a href="#top">Back to top ↑</a></footer>
 </section>
 </main>
-<script src="play.js"></script>
-<script src="home.js"></script>
+
+<dialog class="lb" id="lb" aria-label="Full view"><button class="lb-x" aria-label="Close">✕</button><div><img alt=""></div></dialog>
+<script src="app.js"></script>
 </body>
 </html>

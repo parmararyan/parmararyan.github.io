@@ -1,7 +1,7 @@
 /* Shared template for every case study. A page only sets --hue and --on. */
 .cover{background:var(--hue);color:var(--on);padding:calc(56px + clamp(32px,4vw,56px)) var(--pad) 0;overflow:hidden}
 .cover h1{font-size:clamp(100px,min(27vw,34vh),420px);line-height:.78;letter-spacing:-.01em}
-.cover .lede{font:500 clamp(22px,2.4vw,36px)/1.15 var(--display);letter-spacing:-.015em;max-width:1000px;margin-top:28px;text-wrap:balance}
+.cover .lede{font:500 clamp(22px,2.4vw,36px)/1.15 var(--display);letter-spacing:-.015em;max-width:1000px;margin-top:52px;text-wrap:balance}
 .cover dl{display:grid;grid-template-columns:repeat(4,1fr);border-top:1.5px solid currentColor;margin-top:32px}
 .cover dl div{padding:16px 20px 0 0}
 .cover dt{font-size:13px;font-weight:600;opacity:.75}
